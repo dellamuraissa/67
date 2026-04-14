@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nosso Cantinho</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>♥</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- TELA DE SENHA -->
+  <div id="lockScreen">
+    <div class="lock-hearts"></div>
+    <div class="lock-title">Nosso Cantinho</div>
+    <div class="lock-subtitle">
+      Insira a senha para entrar<br>
+      <em>Dica: Nossa aura se completa</em>
+    </div>
+    <div class="lock-input-wrap">
+      <input type="password" class="lock-input" id="passwordInput"
+        placeholder="senha" maxlength="20" autocomplete="off"
+        oninput="clearError()" onkeydown="if(event.key==='Enter') checkPassword()">
+    </div>
+    <button class="lock-btn" onclick="checkPassword()">Entrar</button>
+    <div class="lock-error" id="lockError">&nbsp;</div>
+  </div>
+
+  <!-- PARTÍCULAS -->
+  <div id="particles"></div>
+
+  <!-- DIVISOR -->
+  <div class="divider fade-in"><div class="divider-line"></div><div class="divider-icon">❧</div><div class="divider-line"></div></div>
+
+  <!-- MURAL -->
+  <div class="section-header fade-in">
+    <p class="section-tag">✦ mural de memórias ✦</p>
+    <h2 class="section-title">Os nossos momentos mais lindos</h2>
+  </div>
+
+  <section id="memories">
+    <div class="moments-list" id="momentsList"></div>
+  </section>
+
+  <!-- DIVISOR -->
+  <div class="divider fade-in" style="margin-top:2rem"><div class="divider-line"></div><div class="divider-icon">❧</div><div class="divider-line"></div></div>
+
+  <!-- CARTA -->
+  <section id="letterSection" class="fade-in">
+    <p class="section-tag">✦ cartinha ✦</p>
+    <h2 class="section-title" style="margin-bottom:2.5rem">Nossa História</h2>
+
+    <div class="envelope-wrap" id="envelopeWrap">
+      <div class="envelope" id="envelope" onclick="openLetter()">
+        <div class="envelope-flap" id="envFlap"></div>
+        <div class="envelope-body">
+          <div class="envelope-seal" id="envSeal"></div>
+          <p class="envelope-hint">toque para abrir</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="letter-wrap" id="letterWrap">
+      <div class="letter-paper">
+        <div class="letter-deco">✦</div>
+        <div class="letter-text">
+          <span id="typedText"></span><span class="cursor" id="cursor"></span>
+        </div>
+        <div class="letter-sign">com carinho</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="fade-in">
+    <div class="footer-hearts">♡</div>
+    <p class="footer-text">feito com todo o cuidado do mundo<br>pra <span class="footer-name">você, meu xuxuzinho</span></p>
+  </footer>
+
+  <!-- MODAL -->
+  <div id="modal" onclick="closeModal(event)">
+    <button class="modal-close" onclick="closeModal(null, true)">✕</button>
+    <div class="modal-inner">
+      <img id="modalImg" class="modal-img" src="" alt="" style="display:none">
+      <div id="modalPlaceholder" class="modal-img-placeholder" style="display:none">
+        <span style="font-size:0.85rem;opacity:0.6">adicione sua foto aqui</span>
+      </div>
+      <div class="modal-body">
+        <div class="modal-date" id="modalDate"></div>
+        <div class="modal-desc" id="modalDesc"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
